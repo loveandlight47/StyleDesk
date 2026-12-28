@@ -6,7 +6,7 @@ StyleDesk is an independent responsive web application using React, TypeScript, 
 
 ## Frontend foundation
 
-The application shell lives in `src/app`. Shared icons live in `src/components` and design tokens in `src/styles`. Navigation currently switches between local preview pages. The setup checklist describes the approved onboarding steps and does not create accounts.
+The application shell lives in `src/app`. Shared icons live in `src/components` and design tokens in `src/styles`. Navigation currently switches between local preview pages. The business-details draft and review screen lives in `src/features/onboarding`. Its state is in memory only and does not create accounts.
 
 ## Business model
 

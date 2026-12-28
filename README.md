@@ -15,7 +15,7 @@ pnpm test
 pnpm build
 ```
 
-The development server prints its local address. The current workspace is a frontend preview with a dashboard, navigation and a setup checklist. It contains no live business records or registration flow.
+The development server prints its local address. The current workspace is a frontend preview with a dashboard, navigation and a business-details draft and review screen. Drafts remain in memory and are cleared on refresh. It contains no live business records or registration flow.
 
 ## Project structure
 

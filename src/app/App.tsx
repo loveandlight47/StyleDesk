@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Icon } from '../components/Icon'
 import { navigation, type PageId } from './navigation'
-
-const setupSteps = ['Business details', 'Services and prices', 'Staff profiles', 'Commission rules', 'Payment methods', 'Tax settings']
+import { BusinessSetup } from '../features/onboarding/BusinessSetup'
+import { initialBusinessDraft } from '../features/onboarding/businessDraft'
 
 export function App() {
   const [page, setPage] = useState<PageId>('dashboard')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [draft, setDraft] = useState(initialBusinessDraft)
   const navigate = (next: PageId) => { setPage(next); setMenuOpen(false) }
   const title = page === 'onboarding' ? 'Business setup' : navigation.find(item => item.id === page)?.label ?? 'Dashboard'
 
@@ -34,19 +35,14 @@ export function App() {
             <div className="welcome-copy"><span className="badge"><Icon name="spark" size={15} /> Getting started</span>
               <h2>Set up your business</h2>
               <p>Prepare your workspace for services, staff and daily operations.</p>
-              <button className="primary-button" onClick={() => navigate('onboarding')}>View setup checklist <Icon name="arrow" size={18} /></button>
+              <button className="primary-button" onClick={() => navigate('onboarding')}>Prepare business details <Icon name="arrow" size={18} /></button>
             </div>
             <div className="welcome-art" aria-hidden="true"><div className="art-ring ring-one" /><div className="art-ring ring-two" /><div className="art-icon"><Icon name="shop" size={42} /></div></div>
           </section>
           <section className="overview"><div className="section-heading"><h2>Business overview</h2><span>Awaiting business setup</span></div>
             <div className="metric-grid">{['Today’s sales', 'Transactions', 'Expenses', 'Commissions'].map(label => <article className="metric" key={label}><span>{label}</span><strong>—</strong><small>No data yet</small></article>)}</div>
           </section>
-        </> : page === 'onboarding' ? <>
-          <div className="eyebrow">GETTING STARTED</div><h1>Business setup</h1>
-          <p className="intro">These are the steps planned for your business workspace.</p>
-          <div className="setup-list">{setupSteps.map((step, index) => <div className="setup-row" key={step}><span className="step-number">{index + 1}</span><strong>{step}</strong><span className="step-status">Planned</span></div>)}</div>
-          <button className="secondary-button" onClick={() => navigate('dashboard')}>Back to dashboard</button>
-        </> : <>
+        </> : page === 'onboarding' ? <BusinessSetup draft={draft} onChange={setDraft} onBack={() => navigate('dashboard')} /> : <>
           <div className="eyebrow">BUSINESS WORKSPACE</div><h1>{title}</h1>
           <p className="intro">This area is planned for a later implementation phase.</p>
           <div className="empty-state"><Icon name={navigation.find(item => item.id === page)?.icon ?? 'grid'} size={32} /><h2>Coming in a future phase</h2><p>Business data and workflows are not connected in this preview.</p><button className="secondary-button" onClick={() => navigate('dashboard')}>Back to dashboard</button></div>
