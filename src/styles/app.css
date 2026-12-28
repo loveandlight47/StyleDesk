@@ -49,6 +49,7 @@ h1 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.8px; line-height: 1.1
 .ring-two { width: 205px; height: 205px; }
 .art-icon { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 26px; background: #24575b; color: #62dbca; transform: rotate(-8deg); }
 .overview { margin-top: 36px; }
+.dashboard-filters { margin: 0 0 18px; max-width: 600px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
 .section-heading h2, .empty-state h2 { font-size: 22px; letter-spacing: -.7px; }
 .section-heading span, .step-status { color: #687b8d; font-size: 12px; }
@@ -80,6 +81,19 @@ h1 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.8px; line-height: 1.1
 .review-list div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e5eaf0; }
 .review-list dt { color: #576b7e; }
 .review-list dd { text-align: right; overflow-wrap: anywhere; }
+.record-list { margin-top: 12px; }
+.record-row, .sale-record summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #e5eaf0; flex-wrap: wrap; }
+.record-row span, .sale-detail p { color: #576b7e; font-size: 14px; }
+.text-button { border: 0; background: transparent; color: #176e64; font-size: 13px; font-weight: 650; }
+.sale-total { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; margin-top: 12px; border-bottom: 1px solid #dfe6ed; }
+.subheading { font-size: 17px; font-weight: 700; margin-top: 22px; }
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+.money-metric { font-size: clamp(17px, 2vw, 25px) !important; overflow-wrap: anywhere; }
+.sale-record summary { cursor: pointer; }
+.sale-detail { padding: 8px 0 14px; }
+.sale-detail p { margin-top: 8px; }
+.success-message { margin-top: 16px; padding: 12px; background: #e5f5f2; border-radius: 8px; color: #176e64; }
 @media (min-width: 761px) and (max-width: 1050px) {
   .sidebar { width: 205px; flex-basis: 205px; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

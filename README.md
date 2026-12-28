@@ -15,7 +15,7 @@ pnpm test
 pnpm build
 ```
 
-The development server prints its local address. The current workspace is a frontend preview with a dashboard, navigation and a business-details draft and review screen. Drafts remain in memory and are cleared on refresh. It contains no live business records or registration flow.
+The development server prints its local address. The current workspace is a sample-data demonstration. It includes business-detail drafts, services, staff, POS sales, commissions, refunds, reports, expenses, inventory, customers, appointments, branches and a billing preview. Changes remain in memory and are cleared on refresh. It contains no live business records or registration flow.
 
 ## Project structure
 
@@ -27,6 +27,6 @@ The development server prints its local address. The current workspace is a fron
 
 ## Current milestone
 
-The local Git repository and frontend foundation are initialized. A separate hosted GitHub repository and Supabase project have not been created. Authentication, database migrations, tenant membership and row-level access controls remain unimplemented. Do not use this preview for real business data.
+The frontend repository is published to GitHub. A separate Supabase project URL has been provided, but the application has no live database connection. Authentication, database migrations, tenant membership and row-level access controls remain unimplemented. Demo calculations are not a production financial backend. Do not use this preview for real business data.
 
 The public configuration placeholders in `.env.example` are reserved for the future independent Supabase project. No connection to Essence POS is configured.

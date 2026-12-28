@@ -3,11 +3,21 @@ import { Icon } from '../components/Icon'
 import { navigation, type PageId } from './navigation'
 import { BusinessSetup } from '../features/onboarding/BusinessSetup'
 import { initialBusinessDraft } from '../features/onboarding/businessDraft'
+import { useDemoWorkspace } from '../features/operations/useDemoWorkspace'
+import { Catalogue } from '../features/operations/Catalogue'
+import { PointOfSale } from '../features/operations/PointOfSale'
+import { SalesReport } from '../features/operations/Reports'
+import { DashboardOverview } from '../features/operations/DashboardOverview'
+import { useManagement } from '../features/management/useManagement'
+import { ManagementPage } from '../features/management/ManagementPage'
+import { BillingPreview } from '../features/billing/BillingPreview'
 
 export function App() {
   const [page, setPage] = useState<PageId>('dashboard')
   const [menuOpen, setMenuOpen] = useState(false)
   const [draft, setDraft] = useState(initialBusinessDraft)
+  const workspace = useDemoWorkspace()
+  const management = useManagement()
   const navigate = (next: PageId) => { setPage(next); setMenuOpen(false) }
   const title = page === 'onboarding' ? 'Business setup' : navigation.find(item => item.id === page)?.label ?? 'Dashboard'
 
@@ -24,7 +34,7 @@ export function App() {
     <div className="main-area">
       <header className="topbar">
         <div className="header-title"><button className="menu-button" aria-label="Open navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Icon name="menu" /></button><span>{title}</span></div>
-        <div className="workspace-pill"><Icon name="shop" size={17} /><span>Workspace preview</span></div>
+        <div className="workspace-pill"><Icon name="shop" size={17} /><span>Demo workspace</span></div>
       </header>
       <main className="content">
         {page === 'dashboard' ? <>
@@ -39,10 +49,23 @@ export function App() {
             </div>
             <div className="welcome-art" aria-hidden="true"><div className="art-ring ring-one" /><div className="art-ring ring-two" /><div className="art-icon"><Icon name="shop" size={42} /></div></div>
           </section>
-          <section className="overview"><div className="section-heading"><h2>Business overview</h2><span>Awaiting business setup</span></div>
-            <div className="metric-grid">{['Today’s sales', 'Transactions', 'Expenses', 'Commissions'].map(label => <article className="metric" key={label}><span>{label}</span><strong>—</strong><small>No data yet</small></article>)}</div>
-          </section>
-        </> : page === 'onboarding' ? <BusinessSetup draft={draft} onChange={setDraft} onBack={() => navigate('dashboard')} /> : <>
+          <DashboardOverview workspace={workspace} management={management} />
+        </> : page === 'onboarding' ? <BusinessSetup draft={draft} onChange={setDraft} onBack={() => navigate('dashboard')} />
+          : page === 'services' || page === 'staff' ? <Catalogue key={page} workspace={workspace} kind={page} />
+          : page === 'pos' ? <PointOfSale workspace={workspace} management={management} />
+          : page === 'reports' || page === 'history' ? <SalesReport key={page} workspace={workspace} expenses={management.expenses} management={management} history={page === 'history'} />
+          : page === 'customers' || page === 'inventory' || page === 'expenses' || page === 'appointments' || page === 'branches'
+            ? <ManagementPage key={page} kind={page} data={management} services={workspace.services} staff={workspace.staff} />
+          : page === 'billing' ? <BillingPreview />
+          : page === 'settings' ? <>
+            <div className="eyebrow">DEMO WORKSPACE</div><h1>Settings</h1>
+            <p className="intro">Manage the business setup preview and locations.</p>
+            <section className="setup-panel"><h2>Business details</h2>
+              <p className="preview-note">{draft.businessName || 'No business draft yet.'}</p>
+              <button className="secondary-button" onClick={() => navigate('onboarding')}>Edit business draft</button>
+              <button className="secondary-button" onClick={() => navigate('branches')}>View branches</button>
+            </section>
+          </> : <>
           <div className="eyebrow">BUSINESS WORKSPACE</div><h1>{title}</h1>
           <p className="intro">This area is planned for a later implementation phase.</p>
           <div className="empty-state"><Icon name={navigation.find(item => item.id === page)?.icon ?? 'grid'} size={32} /><h2>Coming in a future phase</h2><p>Business data and workflows are not connected in this preview.</p><button className="secondary-button" onClick={() => navigate('dashboard')}>Back to dashboard</button></div>

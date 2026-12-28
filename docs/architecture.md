@@ -6,7 +6,9 @@ StyleDesk is an independent responsive web application using React, TypeScript, 
 
 ## Frontend foundation
 
-The application shell lives in `src/app`. Shared icons live in `src/components` and design tokens in `src/styles`. Navigation currently switches between local preview pages. The business-details draft and review screen lives in `src/features/onboarding`. Its state is in memory only and does not create accounts.
+The application shell lives in `src/app`. Shared icons live in `src/components` and design tokens in `src/styles`. Feature modules under `src/features` provide in-memory demonstrations of onboarding, operations, management and billing. Refreshing the page resets all changes.
+
+The demo calculates monetary amounts in integer minor units. Discounts are allocated across sale lines, tax is calculated on the discounted subtotal, and commissions use each line's discounted amount before tax and tips. Refunds preserve the original sale and reverse its demo commissions and stock movements.
 
 ## Business model
 
