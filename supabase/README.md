@@ -7,3 +7,11 @@ The handler accepts a POST JSON body containing `cart`, `services`, `staff`, `di
 This is a calculation scaffold. It does not read or write database records, register businesses, or record payments. Prices and rates in the quote come from the supplied input and are unsuitable as authoritative sale records. The live database and account workflows remain outstanding.
 
 The handler is covered by the repository's Node tests. No live Supabase project has been changed by adding these files.
+
+## Storage draft
+
+`schema-drafts/001_business_records.sql` describes proposed PostgreSQL tables for businesses, branches, staff, catalogues, customers, sales, payments, refunds, commissions, expenses, inventory and appointments. It is a design draft outside the migrations directory and has not been applied.
+
+The draft uses integer minor units for money and stores historical sale-line prices and commission rates. Foreign keys describe relationships between business records. They do not establish user access rights.
+
+The account lifecycle, membership and access controls, transactional sale recording, payment integration, and production migrations remain outstanding. The draft has not been validated against a running PostgreSQL instance. Do not use it with real business data.
