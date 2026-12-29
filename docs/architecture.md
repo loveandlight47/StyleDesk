@@ -10,6 +10,8 @@ The application shell lives in `src/app`. Shared icons live in `src/components` 
 
 The demo calculates monetary amounts in integer minor units. Discounts are allocated across sale lines, tax is calculated on the discounted subtotal, and commissions use each line's discounted amount before tax and tips. Refunds preserve the original sale and reverse its demo commissions and stock movements.
 
+The calculation module is shared with a stateless Supabase Edge Function scaffold in `supabase/functions/sale-quote`. It accepts a supplied catalogue for quote previews and does not persist transactions.
+
 Sales history provides a printable and copyable sample receipt. Commission payments are recorded separately from earned commissions. A refund after a commission payment may leave a negative balance for later reconciliation. These demo entries do not transfer funds.
 
 ## Business model
