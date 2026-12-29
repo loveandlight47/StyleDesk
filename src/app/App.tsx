@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import { Icon } from '../components/Icon'
 import { navigation, type PageId } from './navigation'
 import { BusinessSetup } from '../features/onboarding/BusinessSetup'
-import { initialBusinessDraft } from '../features/onboarding/businessDraft'
+import { createMemorySetupRepository } from '../features/onboarding/setupRepository'
+import { SetupChecklist } from '../features/onboarding/SetupChecklist'
 import { useDemoWorkspace } from '../features/operations/useDemoWorkspace'
 import { Catalogue } from '../features/operations/Catalogue'
 import { PointOfSale } from '../features/operations/PointOfSale'
@@ -16,7 +17,9 @@ import { Commissions } from '../features/operations/Commissions'
 export function App() {
   const [page, setPage] = useState<PageId>('dashboard')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [draft, setDraft] = useState(initialBusinessDraft)
+  const [setupRepository] = useState(createMemorySetupRepository)
+  const setup = useSyncExternalStore(setupRepository.subscribe, setupRepository.getSnapshot, setupRepository.getSnapshot)
+  const draft = setup.draft
   const workspace = useDemoWorkspace()
   const management = useManagement()
   const navigate = (next: PageId) => { setPage(next); setMenuOpen(false) }
@@ -51,9 +54,15 @@ export function App() {
             <div className="welcome-art" aria-hidden="true"><div className="art-ring ring-one" /><div className="art-ring ring-two" /><div className="art-icon"><Icon name="shop" size={42} /></div></div>
           </section>
           <DashboardOverview workspace={workspace} management={management} />
-        </> : page === 'onboarding' ? <BusinessSetup draft={draft} onChange={setDraft} onBack={() => navigate('dashboard')} />
+        </> : page === 'onboarding' ? <>
+            <BusinessSetup draft={draft} reviewed={setup.reviewed}
+              onChange={next => setupRepository.update(s => ({ ...s, draft: next, reviewed: false, trialPreviewStartedAt: null }))}
+              onConfirm={() => setupRepository.update(s => ({ ...s, reviewed: true }))}
+              onBack={() => navigate('dashboard')} />
+            <SetupChecklist snapshot={setup} repository={setupRepository} workspace={workspace} navigate={navigate} />
+          </>
           : page === 'services' || page === 'staff' ? <Catalogue key={page} workspace={workspace} kind={page} />
-          : page === 'pos' ? <PointOfSale workspace={workspace} management={management} />
+          : page === 'pos' ? <PointOfSale workspace={workspace} management={management} defaultTaxBps={setup.taxBps ?? 0} />
           : page === 'commissions' ? <Commissions workspace={workspace} />
           : page === 'reports' || page === 'history' ? <SalesReport key={page} workspace={workspace} expenses={management.expenses} management={management} history={page === 'history'} />
           : page === 'customers' || page === 'inventory' || page === 'expenses' || page === 'appointments' || page === 'branches'

@@ -12,6 +12,8 @@ The demo calculates monetary amounts in integer minor units. Discounts are alloc
 
 The calculation module is shared with a stateless Supabase Edge Function scaffold in `supabase/functions/sale-quote`. It accepts a supplied catalogue for quote previews and does not persist transactions.
 
+Onboarding uses a snapshot repository interface backed by an in-memory adapter. The checklist tracks the reviewed business draft, sample catalogue and staff, payment method choices, and a configurable tax rate. The trial timer is a simulation. No account or live trial is created.
+
 Sales history provides a printable and copyable sample receipt. Commission payments are recorded separately from earned commissions. A refund after a commission payment may leave a negative balance for later reconciliation. These demo entries do not transfer funds.
 
 ## Business model

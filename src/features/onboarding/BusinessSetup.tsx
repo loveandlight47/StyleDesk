@@ -1,19 +1,22 @@
 import { useState, type FormEvent } from 'react'
 import { Icon } from '../../components/Icon'
-import { businessCategories, draftIsComplete, type BusinessDraft } from './businessDraft'
+import { businessCategories, validateBusinessDraft, type BusinessDraft } from './businessDraft'
 
-export function BusinessSetup({ draft, onChange, onBack }: {
+export function BusinessSetup({ draft, onChange, onBack, onConfirm, reviewed }: {
   draft: BusinessDraft
   onChange: (draft: BusinessDraft) => void
   onBack: () => void
+  onConfirm: () => void
+  reviewed: boolean
 }) {
   const [review, setReview] = useState(false)
   const [error, setError] = useState('')
   const update = (field: keyof BusinessDraft, value: string) => onChange({ ...draft, [field]: value })
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (draftIsComplete(draft)) { setError(''); setReview(true) }
-    else setError('Please complete all business details.')
+    const problem = validateBusinessDraft(draft)
+    if (!problem) { setError(''); setReview(true) }
+    else setError(problem)
   }
 
   return <>
@@ -32,7 +35,11 @@ export function BusinessSetup({ draft, onChange, onBack }: {
           ]).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
         <p className="preview-note">This draft is only held in this preview. No business account or trial has been created.</p>
-        <button className="secondary-button" onClick={() => setReview(false)}>Edit details</button>
+        {reviewed && <p className="success-message" role="status">Business details confirmed for this preview.</p>}
+        <div className="button-row">
+          <button className="secondary-button" onClick={() => setReview(false)}>Edit details</button>
+          <button className="primary-button" disabled={reviewed} onClick={onConfirm}>Confirm draft</button>
+        </div>
       </> : <form onSubmit={submit}>
         <h2>Business details</h2>
         <div className="form-grid">

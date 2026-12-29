@@ -3,7 +3,7 @@ import { calculateSale, formatMoney, parseMoney, type CartItem, type Payment } f
 import type { DemoWorkspace } from './useDemoWorkspace'
 import type { Management } from '../management/useManagement'
 
-export function PointOfSale({ workspace, management }: { workspace: DemoWorkspace; management: Management }) {
+export function PointOfSale({ workspace, management, defaultTaxBps }: { workspace: DemoWorkspace; management: Management; defaultTaxBps: number }) {
   const catalogue = [...workspace.services, ...management.products.map(p => ({ id: `product:${p.id}`, name: p.name, price: p.price, commissionBps: p.commissionBps }))]
   const [serviceId, setServiceId] = useState(workspace.services[0]?.id ?? '')
   const [branchId, setBranchId] = useState(management.branches[0]?.id ?? '')
@@ -11,7 +11,7 @@ export function PointOfSale({ workspace, management }: { workspace: DemoWorkspac
   const [quantity, setQuantity] = useState(1)
   const [cart, setCart] = useState<CartItem[]>([])
   const [discount, setDiscount] = useState('0')
-  const [tax, setTax] = useState('0')
+  const [tax, setTax] = useState(String(defaultTaxBps / 100))
   const [tip, setTip] = useState('0')
   const [cash, setCash] = useState('0')
   const [transfer, setTransfer] = useState('0')
@@ -49,7 +49,7 @@ export function PointOfSale({ workspace, management }: { workspace: DemoWorkspac
       }
       for (const [id, quantity] of productQuantities) management.moveStock(id, -quantity, 'Sale')
       workspace.addSale(sale)
-      setCart([]); setDiscount('0'); setTax('0'); setTip('0')
+      setCart([]); setDiscount('0'); setTax(String(defaultTaxBps / 100)); setTip('0')
       setCash('0'); setTransfer('0'); setCard('0')
       setError(''); setMessage('Demo sale recorded in this session.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to record sale.'); setMessage('') }
