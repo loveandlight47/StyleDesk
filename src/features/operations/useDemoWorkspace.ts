@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { calculateSale, sampleServices, sampleStaff, type Refund, type Sale, type Service, type Staff } from './domain'
+import { calculateSale, commissionBalance, sampleServices, sampleStaff, type CommissionPayment, type Refund, type Sale, type Service, type Staff } from './domain'
 
 function seedSales(): Sale[] {
   return [
@@ -17,6 +17,7 @@ export function useDemoWorkspace() {
   const [staff, setStaff] = useState<Staff[]>(sampleStaff)
   const [sales, setSales] = useState<Sale[]>(seedSales)
   const [refunds, setRefunds] = useState<Refund[]>([])
+  const [commissionPayments, setCommissionPayments] = useState<CommissionPayment[]>([])
   const addService = (service: Omit<Service, 'id'>) => setServices(current => [...current, { ...service, id: crypto.randomUUID() }])
   const addStaff = (employee: Omit<Staff, 'id'>) => setStaff(current => [...current, { ...employee, id: crypto.randomUUID() }])
   const updateService = (id: string, service: Omit<Service, 'id'>) => setServices(current => current.map(s => s.id === id ? { ...service, id } : s))
@@ -32,7 +33,14 @@ export function useDemoWorkspace() {
       commission: sale.lines.reduce((n, l) => n + l.commission, 0),
     }])
   }
-  return { services, staff, sales, refunds, addService, addStaff, updateService, updateStaff, addSale, refundSale }
+  const payCommission = (staffId: string, amount: number) => {
+    if (!staff.some(s => s.id === staffId) || !Number.isSafeInteger(amount) || amount <= 0 ||
+      amount > commissionBalance(staffId, sales, refunds, commissionPayments).balance) {
+      throw new Error('Payment must be positive and within the outstanding commission.')
+    }
+    setCommissionPayments(current => [...current, { id: crypto.randomUUID(), staffId, amount, date: new Date().toISOString() }])
+  }
+  return { services, staff, sales, refunds, commissionPayments, addService, addStaff, updateService, updateStaff, addSale, refundSale, payCommission }
 }
 
 export type DemoWorkspace = ReturnType<typeof useDemoWorkspace>

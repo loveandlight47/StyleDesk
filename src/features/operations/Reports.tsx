@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { formatMoney, type Sale } from './domain'
 import { summarizeSales, type DemoWorkspace } from './useDemoWorkspace'
-import type { Expense } from '../management/model'
+import type { Branch, Expense } from '../management/model'
 import type { Management } from '../management/useManagement'
+import { Receipt } from './Receipt'
 
 function localDay(date: string) {
   const d = new Date(date)
@@ -60,7 +61,7 @@ export function SalesReport({ workspace, expenses, management, history = false }
     <section className="setup-panel"><h2>Transactions</h2>
       {!sales.length && <p className="preview-note">No transactions in this range.</p>}
       <p className="preview-note">Refunds are included with the original sale date.</p>
-      {sales.map(s => <SaleRecord key={s.id} sale={s} refunded={workspace.refunds.some(r => r.saleId === s.id)} onRefund={() => refund(s)} />)}
+      {sales.map(s => <SaleRecord key={s.id} sale={s} branch={management.branches.find(b => b.id === s.branchId)} refunded={workspace.refunds.some(r => r.saleId === s.id)} onRefund={() => refund(s)} />)}
     </section>
     <section className="setup-panel"><h2>Commission by employee</h2>
       {workspace.staff.map(person => {
@@ -71,8 +72,9 @@ export function SalesReport({ workspace, expenses, management, history = false }
   </>
 }
 
-function SaleRecord({ sale, refunded, onRefund }: { sale: Sale; refunded: boolean; onRefund: () => void }) {
+function SaleRecord({ sale, branch, refunded, onRefund }: { sale: Sale; branch?: Branch; refunded: boolean; onRefund: () => void }) {
   const [confirm, setConfirm] = useState(false)
+  const [receipt, setReceipt] = useState(false)
   return <details className="sale-record">
     <summary><span><strong>{sale.id}</strong> · {localDay(sale.date)}</span><strong>{formatMoney(sale.total)}</strong></summary>
     <div className="sale-detail">
@@ -80,6 +82,8 @@ function SaleRecord({ sale, refunded, onRefund }: { sale: Sale; refunded: boolea
       <p>Discount {formatMoney(sale.discount)} · Tax {formatMoney(sale.tax)} · Tip {formatMoney(sale.tip)}</p>
       <p>Paid {formatMoney(sale.paid)} · Balance {formatMoney(sale.balance)}</p>
       <p>{sale.payments.map(p => `${p.method} ${formatMoney(p.amount)}`).join(' · ')}</p>
+      <button className="secondary-button" onClick={() => setReceipt(true)}>View receipt</button>
+      {receipt && <Receipt sale={sale} branch={branch} refunded={refunded} onClose={() => setReceipt(false)} />}
       {refunded ? <p>Refunded · Original record preserved</p> : confirm
         ? <div className="button-row"><button className="primary-button" onClick={() => { onRefund(); setConfirm(false) }}>Confirm demo refund</button><button className="secondary-button" onClick={() => setConfirm(false)}>Cancel</button></div>
         : <button className="secondary-button" onClick={() => setConfirm(true)}>Refund demo sale</button>}

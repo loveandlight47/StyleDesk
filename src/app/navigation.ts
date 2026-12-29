@@ -3,6 +3,7 @@ export const navigation = [
   { id: 'pos', label: 'Point of Sale', icon: 'bag' },
   { id: 'services', label: 'Services', icon: 'spark' },
   { id: 'staff', label: 'Staff', icon: 'users' },
+  { id: 'commissions', label: 'Commissions', icon: 'chart' },
   { id: 'branches', label: 'Branches', icon: 'shop' },
   { id: 'history', label: 'Sales history', icon: 'wallet' },
   { id: 'appointments', label: 'Appointments', icon: 'calendar' },

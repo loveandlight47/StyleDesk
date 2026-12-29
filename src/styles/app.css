@@ -94,6 +94,22 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .sale-detail { padding: 8px 0 14px; }
 .sale-detail p { margin-top: 8px; }
 .success-message { margin-top: 16px; padding: 12px; background: #e5f5f2; border-radius: 8px; color: #176e64; }
+.receipt-overlay { position: fixed; inset: 0; z-index: 10; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 24px 12px; background: #101c2c99; }
+.receipt-dialog { width: min(100%, 480px); background: #f5f7fa; border-radius: 16px; padding: 16px; box-shadow: 0 12px 40px #101c2c33; }
+.receipt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.receipt-actions button { margin-top: 0; }
+.receipt-sheet { background: white; padding: 24px; color: #172b40; border-radius: 8px; }
+.receipt-sheet h2 { font-size: 22px; }
+.receipt-sheet p, .receipt-line { font-size: 14px; }
+.receipt-line { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.receipt-line small { display: block; color: #576b7e; }
+.receipt-section { border-top: 1px dashed #b8c7d6; margin-top: 14px; padding-top: 12px; }
+@media print {
+  body * { visibility: hidden; }
+  .receipt-sheet, .receipt-sheet * { visibility: visible; }
+  .receipt-overlay, .receipt-dialog { position: static; display: block; background: white; padding: 0; overflow: visible; box-shadow: none; width: 100%; }
+  .receipt-sheet { position: absolute; top: 0; left: 0; width: 100%; }
+}
 @media (min-width: 761px) and (max-width: 1050px) {
   .sidebar { width: 205px; flex-basis: 205px; }
   .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

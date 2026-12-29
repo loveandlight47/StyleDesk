@@ -11,6 +11,7 @@ import { DashboardOverview } from '../features/operations/DashboardOverview'
 import { useManagement } from '../features/management/useManagement'
 import { ManagementPage } from '../features/management/ManagementPage'
 import { BillingPreview } from '../features/billing/BillingPreview'
+import { Commissions } from '../features/operations/Commissions'
 
 export function App() {
   const [page, setPage] = useState<PageId>('dashboard')
@@ -53,6 +54,7 @@ export function App() {
         </> : page === 'onboarding' ? <BusinessSetup draft={draft} onChange={setDraft} onBack={() => navigate('dashboard')} />
           : page === 'services' || page === 'staff' ? <Catalogue key={page} workspace={workspace} kind={page} />
           : page === 'pos' ? <PointOfSale workspace={workspace} management={management} />
+          : page === 'commissions' ? <Commissions workspace={workspace} />
           : page === 'reports' || page === 'history' ? <SalesReport key={page} workspace={workspace} expenses={management.expenses} management={management} history={page === 'history'} />
           : page === 'customers' || page === 'inventory' || page === 'expenses' || page === 'appointments' || page === 'branches'
             ? <ManagementPage key={page} kind={page} data={management} services={workspace.services} staff={workspace.staff} />

@@ -16,6 +16,16 @@ export type Refund = {
   saleId: string; date: string; paid: number; net: number; tax: number
   tip: number; balance: number; commission: number
 }
+export type CommissionPayment = { id: string; staffId: string; amount: number; date: string }
+
+export function commissionBalance(staffId: string, sales: Sale[], refunds: Refund[], payments: CommissionPayment[]) {
+  const refundedIds = new Set(refunds.map(r => r.saleId))
+  const accrued = sales.flatMap(s => s.lines).filter(l => l.staffId === staffId).reduce((n, l) => n + l.commission, 0)
+  const reversed = sales.filter(s => refundedIds.has(s.id)).flatMap(s => s.lines)
+    .filter(l => l.staffId === staffId).reduce((n, l) => n + l.commission, 0)
+  const paid = payments.filter(p => p.staffId === staffId).reduce((n, p) => n + p.amount, 0)
+  return { accrued, reversed, paid, balance: accrued - reversed - paid }
+}
 
 function nonnegativeInteger(value: number, label: string) {
   if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Invalid ${label}`)

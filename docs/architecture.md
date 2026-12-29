@@ -10,6 +10,8 @@ The application shell lives in `src/app`. Shared icons live in `src/components` 
 
 The demo calculates monetary amounts in integer minor units. Discounts are allocated across sale lines, tax is calculated on the discounted subtotal, and commissions use each line's discounted amount before tax and tips. Refunds preserve the original sale and reverse its demo commissions and stock movements.
 
+Sales history provides a printable and copyable sample receipt. Commission payments are recorded separately from earned commissions. A refund after a commission payment may leave a negative balance for later reconciliation. These demo entries do not transfer funds.
+
 ## Business model
 
 A tenant represents a salon or beauty business. A business may have multiple branches and users. The approved initial market defaults are NGN and Africa/Lagos, with international expansion planned. The free trial is 30 days. Monetary amounts are represented in integer minor units in the approved design.
