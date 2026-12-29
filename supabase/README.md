@@ -21,3 +21,9 @@ The account lifecycle, membership and access controls, transactional sale record
 The demo pages paginate their in-memory lists in groups of 10, 25 or 50. Filter changes reset transaction pagination. CSV exports include the entire filtered result.
 
 The storage draft includes proposed indexes for stable ordering of sales, customers, staff, services and products. Live database pagination remains pending until the schema and data access layer are integrated.
+
+## Catalogue integration
+
+`src/services/businessCatalogue.ts` defines the asynchronous catalogue interface. `src/services/supabaseCatalogue.ts` adapts an injected Supabase client for paginated service and staff reads and writes. It maps service VAT and employee commissions to the draft columns.
+
+The adapter is tested with a query-builder double. It is not connected to the running demo or the live project. Business IDs select the intended catalogue and do not establish permission to access it.
