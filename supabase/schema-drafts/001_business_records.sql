@@ -249,7 +249,13 @@ create table appointments (
   foreign key (tenant_id, staff_id) references staff(tenant_id, id)
 );
 
-create index sales_branch_date_idx on sales(tenant_id, branch_id, created_at);
+-- Include the UUID as a stable tie-breaker for paginated lists.
+create index sales_page_idx on sales(tenant_id, created_at desc, id desc);
+create index sales_branch_date_idx on sales(tenant_id, branch_id, created_at desc, id desc);
+create index customers_page_idx on customers(tenant_id, full_name, id);
+create index staff_page_idx on staff(tenant_id, full_name, id);
+create index services_page_idx on services(tenant_id, name, id);
+create index products_page_idx on products(tenant_id, name, id);
 create index sale_items_sale_idx on sale_items(tenant_id, sale_id);
 create index payments_sale_idx on payments(tenant_id, sale_id);
 create index refunds_sale_idx on refunds(tenant_id, sale_id);

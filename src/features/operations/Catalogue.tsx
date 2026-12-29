@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { formatMoney, parseMoney } from './domain'
 import type { DemoWorkspace } from './useDemoWorkspace'
+import { PaginatedList } from '../../components/PaginatedList'
 
 export function Catalogue({ workspace, kind }: { workspace: DemoWorkspace; kind: 'services' | 'staff' }) {
   const [name, setName] = useState('')
@@ -35,10 +36,12 @@ export function Catalogue({ workspace, kind }: { workspace: DemoWorkspace; kind:
     <section className="setup-panel">
       <h2>{isService ? 'Service catalogue' : 'Employee profiles'}</h2>
       <div className="record-list">
+        <PaginatedList label={isService ? 'Services' : 'Staff'}>
         {isService ? workspace.services.map(s => <div className="record-row" key={s.id}><strong>{s.name}</strong><span>{formatMoney(s.price)} · {s.commissionBps / 100}% commission</span>
           <button className="text-button" onClick={() => { setEditing(s.id); setName(s.name); setDetail((s.price / 100).toFixed(2)); setRate(String(s.commissionBps / 100)); setError('') }}>Edit</button></div>)
           : workspace.staff.map(s => <div className="record-row" key={s.id}><strong>{s.name}</strong><span>{s.title}</span>
             <button className="text-button" onClick={() => { setEditing(s.id); setName(s.name); setDetail(s.title); setError('') }}>Edit</button></div>)}
+        </PaginatedList>
       </div>
     </section>
     <section className="setup-panel">

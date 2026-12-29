@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { formatMoney, parseMoney, type Staff, type Service } from '../operations/domain'
 import { appointmentOverlaps, localDate, type Appointment } from './model'
 import type { Management } from './useManagement'
+import { PaginatedList } from '../../components/PaginatedList'
 
 type Option = { value: string; label: string }
 type Field = { name: string; label: string; type?: string; value?: string; options?: Option[]; optional?: boolean }
@@ -34,7 +35,7 @@ function EntryForm({ title, fields, onSubmit }: { title: string; fields: Field[]
 }
 
 function Records({ title, children, empty }: { title: string; children: ReactNode; empty: boolean }) {
-  return <section className="setup-panel"><h2>{title}</h2>{empty ? <p className="preview-note">No entries yet.</p> : <div className="record-list">{children}</div>}</section>
+  return <section className="setup-panel"><h2>{title}</h2>{empty ? <p className="preview-note">No entries yet.</p> : <div className="record-list"><PaginatedList label={title}>{children}</PaginatedList></div>}</section>
 }
 
 function integer(value: string, min = 0) {

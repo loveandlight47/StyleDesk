@@ -104,6 +104,13 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .receipt-line { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
 .receipt-line small { display: block; color: #576b7e; }
 .receipt-section { border-top: 1px dashed #b8c7d6; margin-top: 14px; padding-top: 12px; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 0 4px; color: #576b7e; font-size: 13px; }
+.pagination label, .pagination-actions { display: flex; align-items: center; gap: 8px; }
+.pagination button, .pagination select { border: 1px solid #cbd5df; background: white; color: #172b40; border-radius: 7px; padding: 6px 10px; }
+.pagination button:not(:disabled):hover { background: #e5f5f2; }
+@media (max-width: 520px) {
+  .pagination-actions { width: 100%; justify-content: space-between; }
+}
 @media print {
   body * { visibility: hidden; }
   .receipt-sheet, .receipt-sheet * { visibility: visible; }

@@ -15,3 +15,9 @@ The handler is covered by the repository's Node tests. No live Supabase project 
 The draft uses integer minor units for money and stores historical sale-line prices and commission rates. Foreign keys describe relationships between business records. They do not establish user access rights.
 
 The account lifecycle, membership and access controls, transactional sale recording, payment integration, and production migrations remain outstanding. The draft has not been validated against a running PostgreSQL instance. Do not use it with real business data.
+
+## Pagination
+
+The demo pages paginate their in-memory lists in groups of 10, 25 or 50. Filter changes reset transaction pagination. CSV exports include the entire filtered result.
+
+The storage draft includes proposed indexes for stable ordering of sales, customers, staff, services and products. Live database pagination remains pending until the schema and data access layer are integrated.

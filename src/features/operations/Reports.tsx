@@ -4,6 +4,7 @@ import { summarizeSales, type DemoWorkspace } from './useDemoWorkspace'
 import type { Branch, Expense } from '../management/model'
 import type { Management } from '../management/useManagement'
 import { Receipt } from './Receipt'
+import { PaginatedList } from '../../components/PaginatedList'
 
 function localDay(date: string) {
   const d = new Date(date)
@@ -14,7 +15,7 @@ export function SalesReport({ workspace, expenses, management, history = false }
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [branch, setBranch] = useState('')
-  const sales = workspace.sales.filter(s => (!from || localDay(s.date) >= from) && (!to || localDay(s.date) <= to) && (!branch || s.branchId === branch))
+  const sales = workspace.sales.filter(s => (!from || localDay(s.date) >= from) && (!to || localDay(s.date) <= to) && (!branch || s.branchId === branch)).reverse()
   const totals = summarizeSales(sales, workspace.refunds)
   function refund(sale: Sale) {
     if (workspace.refunds.some(r => r.saleId === sale.id)) return
@@ -61,13 +62,15 @@ export function SalesReport({ workspace, expenses, management, history = false }
     <section className="setup-panel"><h2>Transactions</h2>
       {!sales.length && <p className="preview-note">No transactions in this range.</p>}
       <p className="preview-note">Refunds are included with the original sale date.</p>
-      {sales.map(s => <SaleRecord key={s.id} sale={s} branch={management.branches.find(b => b.id === s.branchId)} refunded={workspace.refunds.some(r => r.saleId === s.id)} onRefund={() => refund(s)} />)}
+      <PaginatedList key={JSON.stringify([from, to, branch])} label="Transactions">
+        {sales.map(s => <SaleRecord key={s.id} sale={s} branch={management.branches.find(b => b.id === s.branchId)} refunded={workspace.refunds.some(r => r.saleId === s.id)} onRefund={() => refund(s)} />)}
+      </PaginatedList>
     </section>
     <section className="setup-panel"><h2>Commission by employee</h2>
-      {workspace.staff.map(person => {
+      <PaginatedList label="Employee commissions">{workspace.staff.map(person => {
         const amount = sales.filter(s => !workspace.refunds.some(r => r.saleId === s.id)).flatMap(s => s.lines).filter(l => l.staffId === person.id).reduce((n, l) => n + l.commission, 0)
         return <div className="record-row" key={person.id}><strong>{person.name}</strong><span>{formatMoney(amount)}</span></div>
-      })}
+      })}</PaginatedList>
     </section>
   </>
 }
