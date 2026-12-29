@@ -3,15 +3,14 @@ import { calculateSale, formatMoney, parseMoney, type CartItem, type Payment } f
 import type { DemoWorkspace } from './useDemoWorkspace'
 import type { Management } from '../management/useManagement'
 
-export function PointOfSale({ workspace, management, defaultTaxBps }: { workspace: DemoWorkspace; management: Management; defaultTaxBps: number }) {
-  const catalogue = [...workspace.services, ...management.products.map(p => ({ id: `product:${p.id}`, name: p.name, price: p.price, commissionBps: p.commissionBps }))]
+export function PointOfSale({ workspace, management }: { workspace: DemoWorkspace; management: Management }) {
+  const catalogue = [...workspace.services, ...management.products.map(p => ({ id: `product:${p.id}`, name: p.name, price: p.price, vatBps: 0 }))]
   const [serviceId, setServiceId] = useState(workspace.services[0]?.id ?? '')
   const [branchId, setBranchId] = useState(management.branches[0]?.id ?? '')
   const [staffId, setStaffId] = useState(workspace.staff[0]?.id ?? '')
   const [quantity, setQuantity] = useState(1)
   const [cart, setCart] = useState<CartItem[]>([])
   const [discount, setDiscount] = useState('0')
-  const [tax, setTax] = useState(String(defaultTaxBps / 100))
   const [tip, setTip] = useState('0')
   const [cash, setCash] = useState('0')
   const [transfer, setTransfer] = useState('0')
@@ -20,7 +19,7 @@ export function PointOfSale({ workspace, management, defaultTaxBps }: { workspac
   const [error, setError] = useState('')
   const base = () => ({
     cart, services: catalogue, staff: workspace.staff,
-    discount: parseMoney(discount), taxBps: parseMoney(tax), tip: parseMoney(tip),
+    discount: parseMoney(discount), tip: parseMoney(tip),
     id: 'PREVIEW', date: new Date().toISOString(), branchId,
   })
   let preview: ReturnType<typeof calculateSale> | undefined
@@ -49,7 +48,7 @@ export function PointOfSale({ workspace, management, defaultTaxBps }: { workspac
       }
       for (const [id, quantity] of productQuantities) management.moveStock(id, -quantity, 'Sale')
       workspace.addSale(sale)
-      setCart([]); setDiscount('0'); setTax(String(defaultTaxBps / 100)); setTip('0')
+      setCart([]); setDiscount('0'); setTip('0')
       setCash('0'); setTransfer('0'); setCard('0')
       setError(''); setMessage('Demo sale recorded in this session.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Unable to record sale.'); setMessage('') }
@@ -78,10 +77,10 @@ export function PointOfSale({ workspace, management, defaultTaxBps }: { workspac
       <form onSubmit={complete}>
         <div className="form-grid">
           <label>Discount (NGN)<input value={discount} onChange={e => setDiscount(e.target.value)} /></label>
-          <label>Tax rate (%)<input value={tax} onChange={e => setTax(e.target.value)} /></label>
           <label>Tip (NGN)<input value={tip} onChange={e => setTip(e.target.value)} /></label>
         </div>
         {preview && <div className="sale-total"><span>Total including tax and tip</span><strong>{formatMoney(preview.total)}</strong></div>}
+        {preview && <p className="preview-note">VAT from service rates: {formatMoney(preview.tax)}</p>}
         <h3 className="subheading">Payment breakdown</h3>
         <div className="form-grid">
           <label>Cash (NGN)<input value={cash} onChange={e => setCash(e.target.value)} /></label>

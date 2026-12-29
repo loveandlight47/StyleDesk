@@ -2,7 +2,7 @@ import { calculateSale, type CartItem, type Service, type Staff, type Payment } 
 
 type QuoteInput = {
   cart: CartItem[]; services: Service[]; staff: Staff[]
-  discount: number; taxBps: number; tip: number; payments: Payment[]
+  discount: number; tip: number; payments: Payment[]
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -14,10 +14,10 @@ function hasStrings(value: unknown, keys: string[]): value is Record<string, unk
 function isQuoteInput(value: unknown): value is QuoteInput {
   if (!isRecord(value)) return false
   return Array.isArray(value.cart) && value.cart.every(v => hasStrings(v, ['serviceId', 'staffId']) && typeof v.quantity === 'number') &&
-    Array.isArray(value.services) && value.services.every(v => hasStrings(v, ['id', 'name']) && typeof v.price === 'number' && typeof v.commissionBps === 'number') &&
-    Array.isArray(value.staff) && value.staff.every(v => hasStrings(v, ['id', 'name', 'title'])) &&
+    Array.isArray(value.services) && value.services.every(v => hasStrings(v, ['id', 'name']) && typeof v.price === 'number' && typeof v.vatBps === 'number') &&
+    Array.isArray(value.staff) && value.staff.every(v => hasStrings(v, ['id', 'name', 'title']) && typeof v.commissionBps === 'number') &&
     Array.isArray(value.payments) && value.payments.every(v => isRecord(v) && ['Cash', 'Transfer', 'Card'].includes(String(v.method)) && typeof v.amount === 'number') &&
-    typeof value.discount === 'number' && typeof value.taxBps === 'number' && typeof value.tip === 'number'
+    typeof value.discount === 'number' && typeof value.tip === 'number'
 }
 
 // Stateless quote preview. This does not record a sale or look up catalogue prices.

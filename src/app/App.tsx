@@ -61,8 +61,8 @@ export function App() {
               onBack={() => navigate('dashboard')} />
             <SetupChecklist snapshot={setup} repository={setupRepository} workspace={workspace} navigate={navigate} />
           </>
-          : page === 'services' || page === 'staff' ? <Catalogue key={page} workspace={workspace} kind={page} />
-          : page === 'pos' ? <PointOfSale workspace={workspace} management={management} defaultTaxBps={setup.taxBps ?? 0} />
+          : page === 'services' || page === 'staff' ? <Catalogue key={page} workspace={workspace} kind={page} defaultVatBps={setup.taxBps} />
+          : page === 'pos' ? <PointOfSale workspace={workspace} management={management} />
           : page === 'commissions' ? <Commissions workspace={workspace} />
           : page === 'reports' || page === 'history' ? <SalesReport key={page} workspace={workspace} expenses={management.expenses} management={management} history={page === 'history'} />
           : page === 'customers' || page === 'inventory' || page === 'expenses' || page === 'appointments' || page === 'branches'

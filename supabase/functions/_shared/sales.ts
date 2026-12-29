@@ -1,11 +1,11 @@
-export type Service = { id: string; name: string; price: number; commissionBps: number }
-export type Staff = { id: string; name: string; title: string }
+export type Service = { id: string; name: string; price: number; vatBps: number }
+export type Staff = { id: string; name: string; title: string; commissionBps: number }
 export type CartItem = { serviceId: string; staffId: string; quantity: number }
 export type PaymentMethod = 'Cash' | 'Transfer' | 'Card'
 export type Payment = { method: PaymentMethod; amount: number }
 export type SaleLine = CartItem & {
   serviceName: string; staffName: string; unitPrice: number
-  net: number; commissionBps: number; commission: number
+  net: number; vatBps: number; vat: number; commissionBps: number; commission: number
 }
 export type Sale = {
   id: string; date: string; branchId: string; lines: SaleLine[]; gross: number; discount: number
@@ -46,20 +46,20 @@ export function formatMoney(minor: number, currency = 'NGN'): string {
 // authoritative business data and a separate transactional workflow.
 export function calculateSale(input: {
   cart: CartItem[]; services: Service[]; staff: Staff[]; discount: number
-  taxBps: number; tip: number; payments: Payment[]; id: string; date: string; branchId?: string
+  tip: number; payments: Payment[]; id: string; date: string; branchId?: string
 }): Sale {
-  const { cart, services, staff, discount, taxBps, tip, payments, id, date } = input
+  const { cart, services, staff, discount, tip, payments, id, date } = input
   if (!cart.length) throw new Error('Add at least one service.')
   nonnegativeInteger(discount, 'discount')
   nonnegativeInteger(tip, 'tip')
-  if (nonnegativeInteger(taxBps, 'tax rate') > 10000) throw new Error('Tax rate cannot exceed 100%.')
   const items = cart.map(item => {
     const service = services.find(s => s.id === item.serviceId)
     const employee = staff.find(s => s.id === item.staffId)
     if (!service || !employee) throw new Error('Choose an existing service and staff member.')
     if (nonnegativeInteger(item.quantity, 'quantity') < 1) throw new Error('Quantity must be at least one.')
     nonnegativeInteger(service.price, 'price')
-    if (nonnegativeInteger(service.commissionBps, 'commission rate') > 10000) throw new Error('Commission rate cannot exceed 100%.')
+    if (nonnegativeInteger(service.vatBps, 'VAT rate') > 10000) throw new Error('VAT rate cannot exceed 100%.')
+    if (nonnegativeInteger(employee.commissionBps, 'commission rate') > 10000) throw new Error('Commission rate cannot exceed 100%.')
     const gross = nonnegativeInteger(service.price * item.quantity, 'line total')
     return { ...item, service, employee, gross }
   })
@@ -73,9 +73,10 @@ export function calculateSale(input: {
     const net = lineGross - (nextAllocated - allocated)
     allocated = nextAllocated
     return { ...item, serviceName: service.name, staffName: employee.name, unitPrice: service.price,
-      net, commissionBps: service.commissionBps, commission: Math.round(net * service.commissionBps / 10000) }
+      net, vatBps: service.vatBps, vat: Math.round(net * service.vatBps / 10000),
+      commissionBps: employee.commissionBps, commission: Math.round(net * employee.commissionBps / 10000) }
   })
-  const tax = nonnegativeInteger(Math.round((gross - discount) * taxBps / 10000), 'tax')
+  const tax = nonnegativeInteger(lines.reduce((sum, line) => sum + line.vat, 0), 'tax')
   const total = nonnegativeInteger(gross - discount + tax + tip, 'total')
   const paid = nonnegativeInteger(payments.reduce((sum, p) => sum + nonnegativeInteger(p.amount, 'payment'), 0), 'paid')
   if (paid > total) throw new Error('Payments exceed the total.')

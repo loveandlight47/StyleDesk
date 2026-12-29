@@ -8,7 +8,7 @@ StyleDesk is an independent responsive web application using React, TypeScript, 
 
 The application shell lives in `src/app`. Shared icons live in `src/components` and design tokens in `src/styles`. Feature modules under `src/features` provide in-memory demonstrations of onboarding, operations, management and billing. Refreshing the page resets all changes.
 
-The demo calculates monetary amounts in integer minor units. Discounts are allocated across sale lines, tax is calculated on the discounted subtotal, and commissions use each line's discounted amount before tax and tips. Refunds preserve the original sale and reverse its demo commissions and stock movements.
+The demo calculates monetary amounts in integer minor units. Discounts are allocated across sale lines, VAT is calculated using each service's editable rate, and commissions use the assigned employee's rate on the discounted line amount before VAT and tips. Sale lines retain the rates used at the time of sale. Refunds preserve the original sale and reverse its demo commissions and stock movements. Sample VAT rates are illustrative and should be configured for the business.
 
 The calculation module is shared with a stateless Supabase Edge Function scaffold in `supabase/functions/sale-quote`. It accepts a supplied catalogue for quote previews and does not persist transactions.
 

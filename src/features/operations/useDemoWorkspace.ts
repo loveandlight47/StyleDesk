@@ -5,11 +5,15 @@ function seedSales(): Sale[] {
   return [
     { serviceId: 'haircut', staffId: 'tobi', quantity: 2 },
     { serviceId: 'manicure', staffId: 'zainab', quantity: 1 },
-  ].map((item, index) => calculateSale({
+  ].map((item, index) => {
+    const input = {
     cart: [item], services: sampleServices, staff: sampleStaff,
-    discount: 0, taxBps: 0, tip: 0, payments: [{ method: 'Cash', amount: index ? 450000 : 1000000 }],
+    discount: 0, tip: 0,
     id: `DEMO-00${index + 1}`, date: new Date().toISOString(),
-  }))
+    }
+    const quote = calculateSale({ ...input, payments: [] })
+    return calculateSale({ ...input, payments: [{ method: 'Cash', amount: quote.total }] })
+  })
 }
 
 export function useDemoWorkspace() {

@@ -81,7 +81,7 @@ function SaleRecord({ sale, branch, refunded, onRefund }: { sale: Sale; branch?:
   return <details className="sale-record">
     <summary><span><strong>{sale.id}</strong> · {localDay(sale.date)}</span><strong>{formatMoney(sale.total)}</strong></summary>
     <div className="sale-detail">
-      {sale.lines.map((line, index) => <div className="record-row" key={index}><span>{line.serviceName} × {line.quantity} · {line.staffName}</span><span>{formatMoney(line.net)}</span></div>)}
+      {sale.lines.map((line, index) => <div className="record-row" key={index}><span>{line.serviceName} × {line.quantity} · {line.staffName} · VAT {line.vatBps / 100}%</span><span>{formatMoney(line.net)}</span></div>)}
       <p>Discount {formatMoney(sale.discount)} · Tax {formatMoney(sale.tax)} · Tip {formatMoney(sale.tip)}</p>
       <p>Paid {formatMoney(sale.paid)} · Balance {formatMoney(sale.balance)}</p>
       <p>{sale.payments.map(p => `${p.method} ${formatMoney(p.amount)}`).join(' · ')}</p>

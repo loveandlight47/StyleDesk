@@ -3,7 +3,7 @@ import { localDate, type Appointment, type Branch, type Customer, type Expense, 
 
 export function useManagement() {
   const [customers, setCustomers] = useState<Customer[]>([{ id: 'c1', name: 'Ada James', phone: '', email: '' }])
-  const [products, setProducts] = useState<Product[]>([{ id: 'p1', name: 'Conditioner', cost: 250000, price: 400000, stock: 8, minimum: 3, commissionBps: 0 }])
+  const [products, setProducts] = useState<Product[]>([{ id: 'p1', name: 'Conditioner', cost: 250000, price: 400000, stock: 8, minimum: 3 }])
   const [movements, setMovements] = useState<Movement[]>([])
   const [expenses, setExpenses] = useState<Expense[]>([])
   const [appointments, setAppointments] = useState<Appointment[]>([])

@@ -37,7 +37,7 @@ export function Receipt({ sale, branch, refunded, onClose }: { sale: Sale; branc
         <h2>StyleDesk Demo Salon</h2><p>{branch?.name ?? 'Main branch'}</p><p>{branch?.address}</p>
         <div className="receipt-section"><strong>{sale.id}</strong><p>{new Date(sale.date).toLocaleString()}</p>{refunded && <strong>REFUNDED</strong>}</div>
         {sale.lines.map((line, index) => <div className="receipt-line" key={index}>
-          <span>{line.serviceName} × {line.quantity}<small>{line.staffName}</small></span><span>{formatMoney(line.net)}</span>
+          <span>{line.serviceName} × {line.quantity}<small>{line.staffName} · VAT {line.vatBps / 100}% ({formatMoney(line.vat)})</small></span><span>{formatMoney(line.net)}</span>
         </div>)}
         <div className="receipt-section">
           {([['Gross', sale.gross], ['Discount', sale.discount], ['Tax', sale.tax], ['Tip', sale.tip], ['Total', sale.total]] as const)

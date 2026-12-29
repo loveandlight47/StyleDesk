@@ -65,11 +65,9 @@ export function ManagementPage({ kind, data, services, staff }: Props) {
     title = 'Inventory'
     content = <>
       <Records title="Products" empty={!data.products.length}>{data.products.map(p => <div className="record-row" key={p.id}><strong>{p.name}</strong><span>{p.stock} in stock {p.stock <= p.minimum ? '· Low stock' : ''} · {formatMoney(p.price)}</span></div>)}</Records>
-      <EntryForm title="Add product" fields={[{ name: 'name', label: 'Product name' }, { name: 'cost', label: 'Purchase price (NGN)' }, { name: 'price', label: 'Selling price (NGN)' }, { name: 'stock', label: 'Opening stock', value: '0' }, { name: 'minimum', label: 'Minimum stock', value: '0' }, { name: 'rate', label: 'Commission (%)', value: '0' }]}
+      <EntryForm title="Add product" fields={[{ name: 'name', label: 'Product name' }, { name: 'cost', label: 'Purchase price (NGN)' }, { name: 'price', label: 'Selling price (NGN)' }, { name: 'stock', label: 'Opening stock', value: '0' }, { name: 'minimum', label: 'Minimum stock', value: '0' }]}
         onSubmit={v => {
-          const commissionBps = parseMoney(v.rate)
-          if (commissionBps > 10000) throw new Error('Commission cannot exceed 100%.')
-          data.addProduct({ name: v.name, cost: parseMoney(v.cost), price: parseMoney(v.price), stock: integer(v.stock), minimum: integer(v.minimum), commissionBps })
+          data.addProduct({ name: v.name, cost: parseMoney(v.cost), price: parseMoney(v.price), stock: integer(v.stock), minimum: integer(v.minimum) })
         }} />
       <EntryForm title="Record stock movement" fields={[{ name: 'product', label: 'Product', options: options(data.products) }, { name: 'quantity', label: 'Quantity', value: '1' }, { name: 'reason', label: 'Movement', options: ['Purchase', 'Return', 'Damage', 'Adjustment'].map(value => ({ value, label: value })) }]}
         onSubmit={v => data.moveStock(v.product, integer(v.quantity, 1) * (v.reason === 'Damage' ? -1 : 1), v.reason)} />

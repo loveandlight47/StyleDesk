@@ -1,5 +1,5 @@
 export type Customer = { id: string; name: string; phone: string; email: string }
-export type Product = { id: string; name: string; cost: number; price: number; stock: number; minimum: number; commissionBps: number }
+export type Product = { id: string; name: string; cost: number; price: number; stock: number; minimum: number }
 export type Movement = { id: string; productId: string; quantity: number; reason: string; date: string }
 export type Expense = { id: string; category: string; description: string; amount: number; date: string; method: string; branchId: string }
 export type Appointment = { id: string; customerId: string; serviceId: string; staffId: string; date: string; time: string; duration: number; status: string }
